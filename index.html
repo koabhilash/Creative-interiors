@@ -1354,9 +1354,7 @@ footer{background:var(--deep-blue);padding:64px 80px 32px}
   /* floating WhatsApp, forms, portfolio swipe */
   .whatsapp-float{width:54px;height:54px;font-size:26px;right:16px;bottom:18px}
   .fi,.fs,.ft{font-size:16px}
-  .portfolio-scroller{scroll-snap-type:x proximity;scroll-padding-left:0}
-  .p-card:hover{transform:none;box-shadow:none}
-  .p-card,.p-cta-card{scroll-snap-align:start}
+  
   .timeline{grid-template-columns:1fr}
   .why-stats-grid{grid-template-columns:1fr}
   .vr-banner{padding:64px 22px}
@@ -1404,8 +1402,7 @@ footer{background:var(--deep-blue);padding:64px 80px 32px}
   .style-card.feature .style-name{font-size:22px}
   .style-card:hover .style-name{color:var(--champagne-dark)}
   .style-sub{color:var(--text-mid);max-width:none}
-  .p-card{min-width:82vw}
-  .p-cta-card{min-width:78vw}
+  
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -1784,6 +1781,54 @@ footer{background:var(--deep-blue);padding:64px 80px 32px}
 @media(hover:none){
   .w-stat:active{border-color:var(--champagne);box-shadow:0 10px 30px rgba(160,124,64,.15)}
   .w-stat:active::before{transform:scaleX(1)}
+}
+
+/* ═══ PORTFOLIO ON PHONES: featured card + 2×2 grid ═══ */
+@media(max-width:760px){
+  .portfolio-scroller{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    overflow:visible;
+    padding-bottom:0;
+    touch-action:auto;
+  }
+  .p-card,.p-cta-card{min-width:0}
+
+  /* small tiles */
+  .p-card{
+    border-radius:8px;
+    box-shadow:0 6px 24px rgba(13,27,42,.06);
+    transition:transform .2s ease;
+  }
+  .p-card:hover{transform:none;box-shadow:0 6px 24px rgba(13,27,42,.06)}
+  .p-card:active{transform:scale(.97)}
+  .p-card .p-img{height:auto;aspect-ratio:1/1}
+  .p-body{padding:12px 12px 14px}
+  .p-location{font-size:8px;margin-bottom:4px}
+  .p-title{font-size:16px;margin-bottom:0}
+  .p-specs,.p-palette,.p-tag{display:none}
+  .p-count{right:8px;bottom:8px;padding:4px 9px;font-size:10px}
+
+  /* first project: featured, full width */
+  .p-card:first-child{grid-column:1/-1}
+  .p-card:first-child .p-img{aspect-ratio:16/10}
+  .p-card:first-child .p-body{padding:18px 20px 20px}
+  .p-card:first-child .p-title{font-size:22px;margin-bottom:12px}
+  .p-card:first-child .p-specs{display:flex}
+  .p-card:first-child .p-tag{display:block}
+
+  /* CTA becomes a full-width banner */
+  .p-cta-card{
+    grid-column:1/-1;
+    flex-direction:row;
+    justify-content:space-between;
+    gap:16px;
+    padding:28px 22px;
+    border-radius:8px;
+  }
+  .p-cta-card p{text-align:left;font-size:21px}
+  .p-cta-card .btn-gold{padding:14px 22px;flex-shrink:0}
 }
 </style>
 </head>
@@ -2905,7 +2950,8 @@ if(ws)wo.observe(ws);
   function open(card){
     list=buildList(card);
     title=card.querySelector('.p-title').textContent.trim();
-    const loc=card.querySelector('.p-location').textContent.trim();
+    const locNode=card.querySelector('.p-location');
+    const loc=locNode?locNode.textContent.trim():'';
     titleEl.textContent=title;
     locEl.textContent=loc;
     locEl.style.display=loc?'':'none';
